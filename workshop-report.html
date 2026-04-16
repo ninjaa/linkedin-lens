@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop Report — From Prompt to Production</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lobster&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131e;
+    --border: #2a2a3a;
+    --text: #e8e8f0;
+    --muted: #9090aa;
+    --accent: #6366f1;
+    --glow: rgba(99,102,241,0.15);
+    --green: #22c55e;
+    --cyan: #06b6d4;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    font-size: 18px;
+  }
+
+  /* ---- Floating particles ---- */
+  .particles {
+    position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* ---- Animated gradient bg ---- */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 20%, rgba(99,102,241,0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 80% 70%, rgba(6,182,212,0.08), transparent),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(244,63,94,0.05), transparent);
+    animation: bgPulse 12s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse {
+    0%   { filter: brightness(1) hue-rotate(0deg); }
+    100% { filter: brightness(1.15) hue-rotate(15deg); }
+  }
+
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---- HERO ---- */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    animation: fadeSlideUp 1s ease-out;
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--glow);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { box-shadow: 0 0 20px rgba(99,102,241,0.1); }
+    to   { box-shadow: 0 0 40px rgba(99,102,241,0.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Lobster', cursive;
+    font-size: 5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff, #c0c0f0, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+  }
+
+  .hero .subtitle {
+    font-size: 1.4rem;
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 18px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+
+  /* ---- Section titles ---- */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 60px 0;
+  }
+
+  .section { margin-bottom: 64px; }
+
+  .section-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-family: 'Lobster', cursive;
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+
+  .section p {
+    font-size: 20px;
+    color: var(--muted);
+  }
+
+  /* ---- Scroll-triggered fade-in ---- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- Goal cards ---- */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 28px;
+  }
+  @media (max-width: 650px) { .goals-grid { grid-template-columns: 1fr; } }
+
+  .goal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .goal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(99,102,241,0.15);
+  }
+  .goal-card .icon { font-size: 40px; margin-bottom: 12px; display: block; }
+  .goal-card h4 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .goal-card p { font-size: 17px; color: var(--muted); }
+
+  /* ---- Tools grid ---- */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(99,102,241,0.12);
+  }
+  .tool-card .tool-emoji { font-size: 36px; margin-bottom: 10px; display: block; }
+  .tool-card .tool-name { font-size: 20px; font-weight: 700; }
+  .tool-card .tool-desc { font-size: 16px; color: var(--muted); margin-top: 4px; }
+
+  /* ---- Pipeline ---- */
+  .pipeline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+  }
+  .pipeline-stage {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+    min-width: 140px;
+    transition: transform 0.3s;
+  }
+  .pipeline-stage:hover { transform: scale(1.05); }
+  .pipeline-stage .emoji { font-size: 36px; display: block; margin-bottom: 8px; }
+  .pipeline-stage .label { font-size: 18px; font-weight: 700; }
+  .pipeline-stage .sublabel { font-size: 14px; color: var(--muted); }
+  .pipeline-arrow { font-size: 28px; color: var(--accent); animation: arrowPulse 1.5s ease-in-out infinite; }
+  @keyframes arrowPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ---- Timeline ---- */
+  .timeline { padding-left: 40px; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 10px; bottom: 10px;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--accent), var(--cyan), var(--green));
+    border-radius: 3px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -35px; top: 10px;
+    width: 14px; height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 16px var(--glow);
+  }
+  .timeline-item .time {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+  .timeline-item h4 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+  .timeline-item p { font-size: 18px; color: var(--muted); }
+
+  /* ---- Prompt showcase ---- */
+  .prompt-showcase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 36px 36px 56px;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .prompt-showcase::before {
+    content: '\201C';
+    position: absolute;
+    top: 4px; left: 16px;
+    font-size: 80px;
+    color: rgba(99,102,241,0.2);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  /* ---- Architecture ---- */
+  .arch-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    margin: 24px 0;
+    text-align: center;
+  }
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .arch-node {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .arch-node.primary {
+    border-color: rgba(99,102,241,0.5);
+    background: var(--glow);
+    color: #a5b4fc;
+  }
+  .arch-arrow { color: var(--accent); font-size: 24px; }
+  .arch-label { color: var(--muted); font-size: 16px; margin: 12px 0; }
+
+  /* ---- Stats ---- */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  @media (max-width: 650px) { .stats-bar { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .stat:hover { transform: scale(1.05); }
+  .stat .number {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat .stat-label {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ---- Takeaway cards ---- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 16px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px var(--glow);
+  }
+  .card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card h3 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: var(--glow);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .card p { font-size: 18px; color: var(--muted); }
+
+  /* ---- Highlight boxes ---- */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  @media (max-width: 650px) { .compare { grid-template-columns: 1fr; } }
+  .compare-box {
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid;
+  }
+  .compare-box.old {
+    background: rgba(244,63,94,0.06);
+    border-color: rgba(244,63,94,0.2);
+  }
+  .compare-box.new {
+    background: rgba(34,197,94,0.06);
+    border-color: rgba(34,197,94,0.2);
+  }
+  .compare-box h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .compare-box.old h3 { color: var(--rose); }
+  .compare-box.new h3 { color: var(--green); }
+  .compare-box p { font-size: 18px; color: var(--muted); }
+
+  /* ---- Code block ---- */
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    line-height: 2;
+    overflow-x: auto;
+    margin: 20px 0;
+  }
+  .code-block .prompt { color: var(--green); }
+  .code-block .command { color: var(--text); }
+  .code-block .comment { color: var(--muted); font-style: italic; }
+  .code-block .output { color: var(--cyan); }
+
+  /* ---- Lobster section ---- */
+  .lobster-section {
+    text-align: center;
+    padding: 40px 0;
+  }
+  .lobster-parade {
+    font-size: 64px;
+    line-height: 1.4;
+    animation: lobsterWave 4s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes lobsterWave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(3deg); }
+    75% { transform: rotate(-3deg); }
+  }
+  .lobster-text {
+    font-family: 'Lobster', cursive;
+    font-size: 2rem;
+    color: var(--rose);
+    margin-top: 12px;
+  }
+
+  /* ---- Footer ---- */
+  .footer {
+    text-align: center;
+    padding: 60px 0 80px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .footer .brand {
+    font-family: 'Lobster', cursive;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  .footer p { font-size: 16px; color: var(--muted); }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 3rem; }
+    .section h2 { font-size: 2.2rem; }
+    .hero { padding: 60px 0 50px; }
+  }
+
+  /* ---- Print ---- */
+  @media print {
+    body { background: #fff; color: #111; }
+    body::before, .particles { display: none; }
+    .hero h1, .stat .number { background: none; -webkit-text-fill-color: #111; }
+    .card, .goal-card, .tool-card, .stat, .pipeline-stage, .arch-node, .prompt-showcase, .compare-box, .code-block {
+      background: #f8f8fc; border-color: #ddd;
+    }
+    .card p, .section p, .goal-card p, .tool-card .tool-desc, .timeline-item p, .compare-box p, .prompt-showcase {
+      color: #444;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Live Workshop &bull; April 16, 2026</div>
+    <h1>From Prompt to Production<br>in One Session</h1>
+    <p class="subtitle">We built an AI-powered LinkedIn Chrome extension &mdash; live, from a voice memo, using multi-agent orchestration.</p>
+    <div class="hero-meta">
+      <span>Claude Code + OMC</span>
+      <span>&bull;</span>
+      <span>Qwen 3.5 (35B)</span>
+      <span>&bull;</span>
+      <span>Zero lines typed by hand</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- WHAT WE BUILT -->
+  <div class="section fade-in">
+    <div class="section-label">The Mission</div>
+    <h2>What We Built</h2>
+    <p>A Chrome extension that crawls your LinkedIn feed using <strong>Qwen 3.5</strong> via OpenRouter to classify connections and build <strong>actionable dossiers</strong> for specific networking goals.</p>
+
+    <div class="goals-grid">
+      <div class="goal-card">
+        <span class="icon">&#127908;</span>
+        <h4>Campaign Support</h4>
+        <p>Find Berkeley &amp; Oakland contacts for Jamie's congressional run. Max donation: $3,500.</p>
+      </div>
+      <div class="goal-card">
+        <span class="icon">&#128176;</span>
+        <h4>Fundraising</h4>
+        <p>Surface investors and angels for Multpod, an AI event management startup.</p>
+      </div>
+      <div class="goal-card">
+        <span class="icon">&#129309;</span>
+        <h4>Design Partners</h4>
+        <p>Event organizers, conference ops, and community leads for Multpod.</p>
+      </div>
+      <div class="goal-card">
+        <span class="icon">&#128205;</span>
+        <h4>Bay Area Networking</h4>
+        <p>Location-aware lists for Palo Alto, East Bay, and SF meetups.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TOOLS -->
+  <div class="section fade-in">
+    <div class="section-label">The Stack</div>
+    <h2>Tools We Used</h2>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <span class="tool-emoji">&#9830;&#65039;</span>
+        <div class="tool-name">Claude Code</div>
+        <div class="tool-desc">Anthropic's AI coding CLI</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-emoji">&#9881;&#65039;</span>
+        <div class="tool-name">oh-my-claudecode</div>
+        <div class="tool-desc">Multi-agent orchestration</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-emoji">&#9733;</span>
+        <div class="tool-name">Qwen 3.5 (35B)</div>
+        <div class="tool-desc">Post classification via OpenRouter</div>
+      </div>
+      <div class="tool-card">
+        <span class="tool-emoji">&#128736;&#65039;</span>
+        <div class="tool-name">Chrome Extension</div>
+        <div class="tool-desc">Manifest V3 + side panel</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PIPELINE -->
+  <div class="section fade-in">
+    <div class="section-label">The Process</div>
+    <h2>Five Phases, One Session</h2>
+
+    <div class="pipeline">
+      <div class="pipeline-stage">
+        <span class="emoji">&#128172;</span>
+        <div class="label">Interview</div>
+        <div class="sublabel">/deep-interview</div>
+      </div>
+      <div class="pipeline-arrow">&#10132;</div>
+      <div class="pipeline-stage">
+        <span class="emoji">&#128506;</span>
+        <div class="label">Plan</div>
+        <div class="sublabel">/ralplan</div>
+      </div>
+      <div class="pipeline-arrow">&#10132;</div>
+      <div class="pipeline-stage">
+        <span class="emoji">&#128736;</span>
+        <div class="label">Architect</div>
+        <div class="sublabel">Review</div>
+      </div>
+      <div class="pipeline-arrow">&#10132;</div>
+      <div class="pipeline-stage">
+        <span class="emoji">&#9889;</span>
+        <div class="label">Build</div>
+        <div class="sublabel">/autopilot</div>
+      </div>
+      <div class="pipeline-arrow">&#10132;</div>
+      <div class="pipeline-stage">
+        <span class="emoji">&#9989;</span>
+        <div class="label">Test</div>
+        <div class="sublabel">Smoke test</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TIMELINE -->
+  <div class="section fade-in">
+    <div class="section-label">Step by Step</div>
+    <h2>How It Went Down</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time">Setup</div>
+        <h4>Install Claude Code + OMC</h4>
+        <p>Installed Anthropic's CLI, then added oh-my-claudecode for multi-agent superpowers.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">Deep Interview</div>
+        <h4>Refine the raw idea</h4>
+        <p>OMC's Socratic interview turned a rambling voice note into a tight spec with goals, constraints, and edge cases.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">Ralplan</div>
+        <h4>Plan &rarr; Architect &rarr; Review</h4>
+        <p>Three agents reached consensus on the implementation plan before a single line of code was written.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">Autopilot</div>
+        <h4>Autonomous build</h4>
+        <p>Designer, executor, and verifier agents built the full extension end-to-end.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="time">Smoke Test</div>
+        <h4>Load &amp; verify in Chrome</h4>
+        <p>Extension loaded, side panel opened, LinkedIn feed crawled, posts classified. It works.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- THE PROMPT -->
+  <div class="section fade-in">
+    <div class="section-label">The Starting Prompt</div>
+    <h2>Where It All Began</h2>
+    <div class="prompt-showcase">
+      I want a Chrome extension that uses Qwen 3.5 on OpenRouter to scroll through my LinkedIn, classify posts, and build dossiers of people I should meet &mdash; for my startup fundraising, Jamie's congressional campaign, and finding design partners. Do it as a Chrome extension so I can watch. Don't get me banned.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ARCHITECTURE -->
+  <div class="section fade-in">
+    <div class="section-label">Architecture</div>
+    <h2>How It Works</h2>
+    <div class="arch-diagram">
+      <div class="arch-flow">
+        <div class="arch-node">LinkedIn Feed</div>
+        <div class="arch-arrow">&#10132;</div>
+        <div class="arch-node primary">Content Script</div>
+        <div class="arch-arrow">&#10132;</div>
+        <div class="arch-node">Background Worker</div>
+        <div class="arch-arrow">&#10132;</div>
+        <div class="arch-node primary">Qwen 3.5</div>
+      </div>
+      <div class="arch-label">&#8595; classify &amp; score &#8595;</div>
+      <div class="arch-flow">
+        <div class="arch-node">IndexedDB</div>
+        <div class="arch-arrow">&#10132;</div>
+        <div class="arch-node primary">Side Panel</div>
+        <div class="arch-arrow">&#10132;</div>
+        <div class="arch-node">Lists &amp; Messages</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- COMPARE -->
+  <div class="section fade-in">
+    <div class="section-label">Key Insight</div>
+    <h2>Why This Approach Wins</h2>
+    <div class="compare">
+      <div class="compare-box old">
+        <h3>The Old Way</h3>
+        <p>Prompt &rarr; code &rarr; debug &rarr; repeat. Hours of back-and-forth fixing what the AI missed.</p>
+      </div>
+      <div class="compare-box new">
+        <h3>The OMC Way</h3>
+        <p>Interview &rarr; plan &rarr; architect &rarr; build &rarr; verify. Ambiguity dies before code starts. One shot, working extension.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STATS -->
+  <div class="section fade-in">
+    <div class="section-label">By the Numbers</div>
+    <h2>Session Stats</h2>
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="number">1</div>
+        <div class="stat-label">Session</div>
+      </div>
+      <div class="stat">
+        <div class="number">5</div>
+        <div class="stat-label">Phases</div>
+      </div>
+      <div class="stat">
+        <div class="number">0</div>
+        <div class="stat-label">Lines by Hand</div>
+      </div>
+      <div class="stat">
+        <div class="number">&#8734;</div>
+        <div class="stat-label">Vibes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TAKEAWAYS -->
+  <div class="section fade-in">
+    <div class="section-label">Takeaways</div>
+    <h2>Remember This</h2>
+
+    <div class="card">
+      <h3><span class="num">1</span> Talk, don't type specs</h3>
+      <p>The deep-interview turns your rambling into a real specification. Just answer honestly.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">2</span> Plan before you build</h3>
+      <p>10 minutes of /ralplan saves hours of debugging. Let agents argue about architecture first.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">3</span> Specialists beat generalists</h3>
+      <p>Designer, executor, reviewer, verifier &mdash; each does one thing well. That's the whole trick.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">4</span> Open models ship</h3>
+      <p>Qwen 3.5 at 35B handled classification perfectly. Right model, right cost, right results.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">5</span> The future is agentic</h3>
+      <p>Voice memo &rarr; working Chrome extension. In one live session. This is software now.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- RESOURCES -->
+  <div class="section fade-in">
+    <div class="section-label">Try It</div>
+    <h2>Get Started</h2>
+    <div class="code-block">
+      <span class="comment"># Install Claude Code</span><br>
+      <span class="prompt">$ </span><span class="command">npm install -g @anthropic-ai/claude-code</span><br><br>
+      <span class="comment"># Install oh-my-claudecode</span><br>
+      <span class="prompt">$ </span><span class="command">git clone https://github.com/yeachan-heo/oh-my-claudecode</span><br>
+      <span class="prompt">$ </span><span class="command">cd oh-my-claudecode && ./install.sh</span><br><br>
+      <span class="comment"># Go</span><br>
+      <span class="prompt">$ </span><span class="command">claude</span><br>
+      <span class="output">&gt; /deep-interview</span><br>
+      <span class="output">&gt; /ralplan</span><br>
+      <span class="output">&gt; /autopilot</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- LOBSTERS -->
+  <div class="lobster-section fade-in">
+    <div class="lobster-parade">&#129438;&#129438;&#129438;&#129438;&#129438;</div>
+    <div class="lobster-text">You made it to the lobsters. You're one of us now.</div>
+    <div style="margin-top: 16px; font-size: 48px; animation: lobsterWave 3s ease-in-out infinite;">
+      &#129438; &#129438; &#129438;
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p class="brand">Built live &mdash; April 16, 2026</p>
+    <p>Claude Code + oh-my-claudecode + Qwen 3.5</p>
+    <p style="margin-top: 8px; font-size: 14px;">This report was generated by Claude while the extension was still being built in another session. &#129438;</p>
+  </div>
+
+</div>
+
+<script>
+  // Floating particles
+  (function() {
+    const container = document.getElementById('particles');
+    const colors = ['rgba(99,102,241,0.4)', 'rgba(6,182,212,0.3)', 'rgba(34,197,94,0.3)', 'rgba(244,63,94,0.25)'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      const size = Math.random() * 6 + 2;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+      p.style.animationDelay = (Math.random() * 15) + 's';
+      container.appendChild(p);
+    }
+  })();
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

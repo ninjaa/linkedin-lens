@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LinkedIn Lens Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>LinkedIn Lens Settings</h1>
+
+    <!-- API Key Section -->
+    <section class="section">
+      <h2>OpenRouter API Key</h2>
+      <p class="note">Your API key is stored locally in your browser profile. It is not sent anywhere except OpenRouter.</p>
+      <div class="input-group">
+        <input type="password" id="apiKey" placeholder="sk-or-..." autocomplete="off">
+        <button id="toggleKey" class="btn btn-sm">Show</button>
+        <button id="saveKey" class="btn btn-primary btn-sm">Save</button>
+      </div>
+      <div id="keyStatus" class="status"></div>
+    </section>
+
+    <!-- Model Selection -->
+    <section class="section">
+      <h2>Model</h2>
+      <div class="input-group">
+        <input type="text" id="modelId" placeholder="google/gemini-2.0-flash-001">
+        <button id="saveModel" class="btn btn-primary btn-sm">Save</button>
+      </div>
+      <p class="note">Speed-first recommended. Default: google/gemini-2.0-flash-001</p>
+    </section>
+
+    <!-- Lenses Section -->
+    <section class="section">
+      <h2>Lenses</h2>
+      <p class="note">Each lens is a free-text goal description. The AI uses it to classify people in your feed.</p>
+      <div id="lensList"></div>
+      <button id="addLens" class="btn btn-primary">+ Add Lens</button>
+    </section>
+
+    <!-- Lens Editor Modal -->
+    <div id="lensModal" class="modal" style="display:none">
+      <div class="modal-content">
+        <h3 id="modalTitle">Add Lens</h3>
+        <label>Name</label>
+        <input type="text" id="lensName" placeholder="e.g. Potential Investors">
+        <label>Description</label>
+        <textarea id="lensDescription" rows="4" placeholder="Describe what you're looking for..."></textarea>
+        <div class="modal-actions">
+          <button id="saveLens" class="btn btn-primary">Save</button>
+          <button id="cancelLens" class="btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Storage Section -->
+    <section class="section">
+      <h2>Storage</h2>
+      <div id="storageInfo" class="note">Loading...</div>
+      <button id="pruneBtn" class="btn btn-sm">Clear Old Sessions</button>
+    </section>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

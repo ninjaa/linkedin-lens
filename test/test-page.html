@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn Lens - DOM Extractor Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f3f2ef;
+      margin: 0;
+      padding: 20px;
+      color: #1a1a1a;
+    }
+    .scaffold-finite-scroll__content {
+      max-width: 552px;
+      margin: 0 auto;
+    }
+    /* Simulate LinkedIn feed post card */
+    .feed-shared-update-v2 {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      margin-bottom: 8px;
+      padding: 12px 16px;
+    }
+    .feed-shared-update-v2__actor {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .actor-image {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #c0c0c0;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .actor-meta {
+      flex: 1;
+    }
+    .actor-meta a {
+      font-weight: 600;
+      font-size: 14px;
+      color: #0a66c2;
+      text-decoration: none;
+    }
+    .actor-meta a:hover { text-decoration: underline; }
+    span.description { display: block; font-size: 12px; color: #666; }
+    span.location-text { display: block; font-size: 12px; color: #999; }
+    .feed-shared-update-v2__description {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+    .post-reactions {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: #666;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 8px;
+    }
+    h1 { color: #0a66c2; }
+    #test-output {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 16px;
+      max-width: 552px;
+      margin-left: auto;
+      margin-right: auto;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .run-btn {
+      display: block;
+      margin: 16px auto;
+      padding: 10px 24px;
+      background: #0a66c2;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .run-btn:hover { background: #004182; }
+    .info-banner {
+      max-width: 552px;
+      margin: 0 auto 16px;
+      padding: 10px 14px;
+      background: #e8f0fe;
+      border-left: 3px solid #0a66c2;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="info-banner">
+    <strong>LinkedIn Lens — DOM Extractor Test Page</strong><br>
+    This page simulates LinkedIn feed posts so <code>extractPostsFromFeed()</code> can be exercised
+    without a real LinkedIn session. Open the browser console and click "Run Extractor" to see results.
+    The extractor is loaded directly from <code>src/content/dom-extractor.js</code> via a script tag.
+  </div>
+
+  <!-- Simulate the main feed container LinkedIn uses -->
+  <main role="main">
+    <div class="scaffold-finite-scroll__content">
+
+      <!-- Post 1: Software engineer, San Francisco -->
+      <div class="feed-shared-update-v2" data-urn="urn:li:activity:7180000000000001">
+        <div class="feed-shared-update-v2__actor">
+          <div class="actor-image"></div>
+          <div class="actor-meta">
+            <a href="https://www.linkedin.com/in/sarah-chen-sf" aria-label="Sarah Chen">
+              <span aria-hidden="true">Sarah Chen</span>
+            </a>
+            <span class="description">Senior Software Engineer at Stripe | Previously Google</span>
+            <span class="location-text">San Francisco Bay Area</span>
+          </div>
+        </div>
+        <div class="feed-shared-update-v2__description">Excited to share that our team just shipped a brand-new payments infrastructure that handles 2M+ transactions per second with sub-5ms latency. Three years of engineering work distilled into something our merchants will actually feel in their checkout conversion rates.
+
+Biggest lesson: distributed systems at scale are 20% architecture and 80% observability. If you can't see it, you can't fix it.
+
+Would love to connect with other engineers working on high-throughput financial systems — always learning from the community.</div>
+        <div class="post-reactions">
+          <span>842 reactions</span>
+          <span>107 comments</span>
+        </div>
+      </div>
+
+      <!-- Post 2: VC investor, Palo Alto -->
+      <div class="feed-shared-update-v2" data-urn="urn:li:activity:7180000000000002">
+        <div class="feed-shared-update-v2__actor">
+          <div class="actor-image"></div>
+          <div class="actor-meta">
+            <a href="https://www.linkedin.com/in/marcus-delgado-vc" aria-label="Marcus Delgado">
+              <span aria-hidden="true">Marcus Delgado</span>
+            </a>
+            <span class="description">Partner at Sequoia Capital | Investing in AI &amp; SaaS | Angel Investor</span>
+            <span class="location-text">Palo Alto, CA</span>
+          </div>
+        </div>
+        <div class="feed-shared-update-v2__description">We just closed our Series A investment in an event-tech AI company — our biggest conviction bet this quarter.
+
+Why we're excited about AI in events:
+• 600M+ professionals attend events annually
+• Event organizers still rely on spreadsheets and email chains
+• AI can compress weeks of logistics into minutes
+
+If you're building in this space and want to chat, my DMs are open. Looking for founders who are obsessed with the problem, not just the technology.
+
+#VentureCapital #AI #EventTech #SaaS</div>
+        <div class="post-reactions">
+          <span>1.2K reactions</span>
+          <span>234 comments</span>
+        </div>
+      </div>
+
+      <!-- Post 3: Community organizer, Oakland/East Bay -->
+      <div class="feed-shared-update-v2" data-urn="urn:li:activity:7180000000000003">
+        <div class="feed-shared-update-v2__actor">
+          <div class="actor-image"></div>
+          <div class="actor-meta">
+            <a href="https://www.linkedin.com/in/priya-ramirez-oakland" aria-label="Priya Ramirez">
+              <span aria-hidden="true">Priya Ramirez</span>
+            </a>
+            <span class="description">Director of Community Engagement | East Bay for Progress | Organizer</span>
+            <span class="location-text">Oakland, CA</span>
+          </div>
+        </div>
+        <div class="feed-shared-update-v2__description">Proud to announce that East Bay for Progress has officially endorsed Jamie Martinez for the CA-12 congressional seat!
+
+We've been organizing in Berkeley and Oakland for six years, and Jamie's platform on housing, climate justice, and community investment is exactly what our district needs.
+
+If you believe in progressive change in the East Bay, please consider donating to the campaign (max $3,500 for individuals) or volunteering your time. Every door knocked is a vote earned.
+
+Join us this Saturday at 10am, Lake Merritt Amphitheater for our community kickoff rally.
+
+#EastBay #Progressive #CA12 #CommunityOrganizing</div>
+        <div class="post-reactions">
+          <span>317 reactions</span>
+          <span>89 comments</span>
+        </div>
+      </div>
+
+    </div><!-- end scaffold -->
+  </main>
+
+  <button class="run-btn" onclick="runExtractor()">Run Extractor</button>
+  <div id="test-output">Click "Run Extractor" to test dom-extractor.js against the posts above.</div>
+
+  <script type="module">
+    // NOTE: In real extension context, this would be a dynamic import via
+    //   chrome.runtime.getURL('src/content/dom-extractor.js')
+    // For standalone test we import directly.
+    import { extractPostsFromFeed } from '../src/content/dom-extractor.js';
+
+    window.runExtractor = function() {
+      const output = document.getElementById('test-output');
+      try {
+        const posts = extractPostsFromFeed();
+        if (posts.length === 0) {
+          output.textContent = 'WARNING: No posts extracted. Check selector strategy in dom-extractor.js.\n\n' +
+            'Hint: The extractor looks for [data-urn*="urn:li:activity"] first, then ' +
+            '.feed-shared-update-v2, then div[class*="feed"]. ' +
+            'This page uses all three — if still empty, inspect the DOM.';
+          return;
+        }
+        let report = `Extracted ${posts.length} post(s):\n${'='.repeat(60)}\n\n`;
+        posts.forEach((post, i) => {
+          report += `Post ${i + 1}\n`;
+          report += `  postId:           ${post.postId}\n`;
+          report += `  authorName:       ${post.authorName}\n`;
+          report += `  authorHeadline:   ${post.authorHeadline}\n`;
+          report += `  authorProfileUrl: ${post.authorProfileUrl}\n`;
+          report += `  authorLocation:   ${post.authorLocation}\n`;
+          report += `  content (first 120 chars): ${post.content.substring(0, 120)}...\n`;
+          report += `  extractedAt:      ${new Date(post.extractedAt).toISOString()}\n\n`;
+        });
+        output.textContent = report;
+        console.log('[LinkedIn Lens Test] Extracted posts:', posts);
+      } catch (err) {
+        output.textContent = 'ERROR: ' + err.message + '\n\n' + err.stack;
+        console.error('[LinkedIn Lens Test] Extractor threw:', err);
+      }
+    };
+  </script>
+</body>
+</html>
