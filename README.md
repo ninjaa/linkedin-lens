@@ -4,6 +4,8 @@
 
 LinkedIn Lens is a Chrome extension that auto-scrolls your LinkedIn feed, uses an LLM to extract and classify posts in real-time, and surfaces the people you should actually be talking to — with personalized talking points.
 
+![LinkedIn Lens sidebar showing ranked matches with confidence scores and talking points](screenshots/05_linkedin_feed_with_sidebar.png)
+
 ## How It Works
 
 1. **You define "lenses"** — free-text goals like *"Find investors for my AI startup"* or *"Find donors for my friend's AI-for-good nonprofit"*
@@ -20,6 +22,12 @@ LinkedIn DOM → strip noise (SVGs, buttons, styles) → send HTML to LLM → st
 ```
 
 One API call does both extraction and classification. Resilient by design.
+
+## Screenshots
+
+| Sidebar with matches | Sidebar detail | Settings |
+|---|---|---|
+| ![Feed with sidebar](screenshots/05_linkedin_feed_with_sidebar.png) | ![Sidebar zoom](screenshots/06_sidebar_zoom.png) | ![Options page](screenshots/02_options_page.png) |
 
 ## Architecture
 
