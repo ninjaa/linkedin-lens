@@ -4,9 +4,9 @@
  */
 export const DEFAULT_LENSES = [
   {
-    id: 'default-jamie-campaign',
-    name: "Jamie's Congressional Campaign",
-    description: "Find people who live in or are connected to Berkeley, Oakland, or the East Bay who might support a progressive congressional campaign. Look for signals of political engagement, community involvement, or progressive values. The max donation is $3,500.",
+    id: 'default-friend-nonprofit',
+    name: "My Friend's Nonprofit",
+    description: "Find people who might support or donate to a nonprofit focused on AI for human good. Look for signals of interest in responsible AI, AI ethics, effective altruism, tech-for-good, philanthropy, or nonprofit leadership. People in the Bay Area are especially relevant.",
     active: true,
     createdAt: Date.now(),
   },

@@ -1,7 +1,7 @@
 /**
  * @typedef {Object} Lens
  * @property {string} id - UUID
- * @property {string} name - e.g. "Jamie's Congressional Campaign"
+ * @property {string} name - e.g. "My Friend's Nonprofit"
  * @property {string} description - Free-text goal description
  * @property {boolean} active
  * @property {number} createdAt - Timestamp

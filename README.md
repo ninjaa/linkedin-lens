@@ -6,7 +6,7 @@ LinkedIn Lens is a Chrome extension that auto-scrolls your LinkedIn feed, uses a
 
 ## How It Works
 
-1. **You define "lenses"** — free-text goals like *"Find investors for my AI startup"* or *"Find supporters for Jamie's congressional campaign in the East Bay"*
+1. **You define "lenses"** — free-text goals like *"Find investors for my AI startup"* or *"Find donors for my friend's AI-for-good nonprofit"*
 2. **LinkedIn Lens scrolls your feed** with randomized, human-like timing
 3. **Each post's raw HTML is sent to an LLM** (via OpenRouter) which extracts author info AND classifies them against your lenses in a single call
 4. **Results appear in a live sidebar** — ranked by confidence, with talking points for each match
@@ -57,7 +57,7 @@ The extension ships with three example lenses (fully editable):
 
 | Lens | Description |
 |------|-------------|
-| Campaign Supporters | East Bay contacts for a congressional campaign |
+| Nonprofit Supporters | Donors and allies for an AI-for-good nonprofit |
 | Startup Investors | Angels and VCs for an AI startup |
 | Design Partners | Event organizers and community leads |
 
