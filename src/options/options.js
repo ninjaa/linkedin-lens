@@ -52,12 +52,12 @@ function toggleKeyVisibility() {
 // --- Model ---
 async function loadModel() {
   const data = await chrome.storage.local.get(STORAGE_KEYS.MODEL_ID);
-  document.getElementById('modelId').value = data[STORAGE_KEYS.MODEL_ID] || 'google/gemini-2.0-flash-001';
+  document.getElementById('modelId').value = data[STORAGE_KEYS.MODEL_ID] || 'google/gemini-3.1-flash-lite-preview';
 }
 
 async function saveModel() {
   const modelId = document.getElementById('modelId').value.trim();
-  await chrome.storage.local.set({ [STORAGE_KEYS.MODEL_ID]: modelId || 'google/gemini-2.0-flash-001' });
+  await chrome.storage.local.set({ [STORAGE_KEYS.MODEL_ID]: modelId || 'google/gemini-3.1-flash-lite-preview' });
 }
 
 // --- Lenses ---

@@ -1,5 +1,5 @@
 export const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-export const DEFAULT_MODEL = 'google/gemini-2.0-flash-001';
+export const DEFAULT_MODEL = 'google/gemini-3.1-flash-lite-preview';
 
 export const MSG = {
   START_SESSION: 'START_SESSION',

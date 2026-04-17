@@ -14,7 +14,7 @@ export async function saveApiKey(key) {
 /** @returns {Promise<string>} */
 export async function getModelId() {
   const data = await chrome.storage.local.get(STORAGE_KEYS.MODEL_ID);
-  return data[STORAGE_KEYS.MODEL_ID] || 'google/gemini-2.0-flash-001';
+  return data[STORAGE_KEYS.MODEL_ID] || 'google/gemini-3.1-flash-lite-preview';
 }
 
 /** @param {string} modelId */

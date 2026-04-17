@@ -83,7 +83,7 @@ The extension ships with three example lenses (fully editable):
 ## Configuration
 
 - **API Key**: Your OpenRouter API key (stored locally)
-- **Model**: Default is `google/gemini-2.0-flash-001` — fast and cheap. Any OpenRouter model works.
+- **Model**: Default is `google/gemini-3.1-flash-lite-preview` — fast and cheap. Any OpenRouter model works.
 - **Lenses**: Free-text goal descriptions. The LLM interprets them — be as specific as you want.
 - **Auto-scroll**: 5-15 second randomized delays, 2-minute session cap, stops on manual scroll
 
