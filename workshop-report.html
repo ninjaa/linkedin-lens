@@ -725,21 +725,54 @@
     <h2>Session Stats</h2>
     <div class="stats-bar">
       <div class="stat">
-        <div class="number">1</div>
-        <div class="stat-label">Session</div>
+        <div class="number">12</div>
+        <div class="stat-label">Agents Spawned</div>
       </div>
       <div class="stat">
-        <div class="number">5</div>
-        <div class="stat-label">Phases</div>
+        <div class="number">154</div>
+        <div class="stat-label">LLM Calls</div>
       </div>
+      <div class="stat">
+        <div class="number">13.4M</div>
+        <div class="stat-label">Tokens</div>
+      </div>
+      <div class="stat">
+        <div class="number">$34</div>
+        <div class="stat-label">Total Cost</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px;">
       <div class="stat">
         <div class="number">0</div>
         <div class="stat-label">Lines by Hand</div>
       </div>
       <div class="stat">
-        <div class="number">&#8734;</div>
-        <div class="stat-label">Vibes</div>
+        <div class="number">163</div>
+        <div class="stat-label">Tool Calls</div>
       </div>
+      <div class="stat">
+        <div class="number">7</div>
+        <div class="stat-label">Agent Types</div>
+      </div>
+      <div class="stat">
+        <div class="number">2h</div>
+        <div class="stat-label">Build Time</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px;">
+      <h4 style="margin-bottom: 12px; font-size: 18px;">Agents Used</h4>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <span style="padding: 6px 14px; background: var(--glow); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; font-size: 15px;">Planner &times;2</span>
+        <span style="padding: 6px 14px; background: var(--glow); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; font-size: 15px;">Architect &times;2</span>
+        <span style="padding: 6px 14px; background: var(--glow); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; font-size: 15px;">Critic &times;2</span>
+        <span style="padding: 6px 14px; background: var(--glow); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; font-size: 15px;">QA Tester &times;3</span>
+        <span style="padding: 6px 14px; background: var(--glow); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; font-size: 15px;">Explorer &times;1</span>
+        <span style="padding: 6px 14px; background: var(--glow); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; font-size: 15px;">Code Reviewer &times;1</span>
+        <span style="padding: 6px 14px; background: var(--glow); border: 1px solid rgba(99,102,241,0.3); border-radius: 8px; font-size: 15px;">Scientist &times;1</span>
+      </div>
+      <p style="margin-top: 16px; font-size: 15px; color: var(--muted);">97% of tokens were cache reads &mdash; Claude Code reuses context aggressively. Actual LLM generation: 111K tokens. Cost breakdown: cache reads $19, output $8, cache writes $6.</p>
     </div>
   </div>
 
