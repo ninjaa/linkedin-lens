@@ -141,5 +141,15 @@
       stopScanning();
       await chrome.runtime.sendMessage({ type: MSG.STOP_SESSION });
     },
+
+    startAutoScroll() {
+      scroller.start(() => {
+        if (sessionActive) processVisiblePosts();
+      });
+    },
+
+    stopAutoScroll() {
+      scroller.stop();
+    },
   };
 })();

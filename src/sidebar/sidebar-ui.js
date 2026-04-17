@@ -46,6 +46,7 @@ export class SidebarUI {
       <div class="ll-controls">
         <button class="ll-btn ll-btn-primary" id="ll-start">Start Scan</button>
         <button class="ll-btn ll-btn-danger" id="ll-stop" style="display:none">Stop</button>
+        <button class="ll-btn ll-btn-secondary" id="ll-autoscroll">Auto-Scroll</button>
       </div>
       <div class="ll-tabs" id="ll-tabs"></div>
       <div class="ll-results" id="ll-results">
@@ -75,6 +76,16 @@ export class SidebarUI {
       window.__linkedinLens?.stopSession();
       this.root.getElementById('ll-start').style.display = '';
       this.root.getElementById('ll-stop').style.display = 'none';
+    });
+    this.root.getElementById('ll-autoscroll').addEventListener('click', () => {
+      const btn = this.root.getElementById('ll-autoscroll');
+      const isScrolling = btn.classList.toggle('active');
+      btn.textContent = isScrolling ? 'Stop Scroll' : 'Auto-Scroll';
+      if (isScrolling) {
+        window.__linkedinLens?.startAutoScroll();
+      } else {
+        window.__linkedinLens?.stopAutoScroll();
+      }
     });
     this.root.getElementById('ll-export-json').addEventListener('click', () => {
       exportToJSON(this.persons);

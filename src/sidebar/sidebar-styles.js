@@ -109,6 +109,11 @@ export const SIDEBAR_CSS = `
     background: #e0e0e0;
   }
 
+  .ll-btn-secondary.active {
+    background: #0a66c2;
+    color: white;
+  }
+
   .ll-btn-danger {
     background: #cc1016;
     color: white;
