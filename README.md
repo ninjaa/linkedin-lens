@@ -96,6 +96,23 @@ This extension was built in a single live session using:
 - **Pipeline**: Deep Interview → Ralplan (consensus planning) → Autopilot (parallel execution)
 - **Zero lines of code typed by hand**
 
+### Build Stats (from actual session logs)
+
+| Metric | Value |
+|--------|-------|
+| Agents spawned | **12** (7 types) |
+| LLM API calls | **154** |
+| Total tokens | **13.4M** (97% cache reads) |
+| Actual output generated | **111K tokens** |
+| Tool calls | **163** |
+| Total cost | **~$34** |
+| Build time | **~2 hours** |
+| Lines typed by hand | **0** |
+
+**Agents used:** Planner ×2, Architect ×2, Critic ×2, QA Tester ×3, Explorer ×1, Code Reviewer ×1, Scientist ×1
+
+**Cost breakdown:** $19 cache reads · $8 output generation · $6 cache writes
+
 [Read the full workshop report →](https://ninjaa.github.io/linkedin-lens/)
 
 ## Privacy
